@@ -1,0 +1,14 @@
+apiVersion: chaos-mesh.org/v1alpha1
+kind: PodChaos
+metadata:
+  name: reliability-demo-pod-kill
+  namespace: video-search
+spec:
+  action: pod-kill
+  mode: one
+  selector:
+    namespaces:
+      - video-search
+    labelSelectors:
+      app: reliability-demo
+  duration: "30s"

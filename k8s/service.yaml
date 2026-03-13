@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: reliability-demo
+  namespace: video-search
+spec:
+  selector:
+    app: reliability-demo
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
